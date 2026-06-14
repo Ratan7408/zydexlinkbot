@@ -1,0 +1,19 @@
+[Unit]
+Description=Zydex Link Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/zydexlinkbot
+EnvironmentFile=-/root/zydexweb/backend/.env
+EnvironmentFile=-/root/zydexlinkbot/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+KillMode=process
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
